@@ -189,11 +189,6 @@
 		"when": "editorTextFocus && !gitlens:disabled && !gitlens:disabledToggleCodeLens && config.gitlens.keymap == 'chorded'"
 	},
 	{
-		"key": "ctrl+shift+g g",
-		"command": "-workbench.view.scm",
-		"when": "workbench.scm.active && !gitlens:disabled && config.gitlens.keymap == 'chorded'"
-	},
-	{
 		"key": "shift+alt+v",
 		"command": "latex-utilities.formattedPaste",
 		"when": "editorTextFocus && !config.latex-utilities.formattedPaste.useAsDefault && editorLangId == 'latex'"
@@ -245,8 +240,8 @@
 		"command": "-workbench.action.closeActiveEditor"
 	},
 	{
-		"key": "ctrl+k z",
-		"command": "workbench.action.toggleZenMode"
+		"key": "alt+z",
+		"command": "settings.cycle.zen"
 	},
 	{
 		"key": "ctrl+k z",
@@ -271,16 +266,6 @@
 	{
 		"key": "ctrl+shift+w",
 		"command": "-workbench.action.closeWindow"
-	},
-	{
-		"key": "ctrl+shift+g",
-		"command": "workbench.view.scm",
-		"when": "workbench.scm.active"
-	},
-	{
-		"key": "ctrl+shift+g",
-		"command": "-workbench.view.scm",
-		"when": "workbench.scm.active"
 	},
 	{
 		"key": "ctrl+shift+g .",
@@ -321,5 +306,90 @@
 		"key": "ctrl+alt+b",
 		"command": "-latex-workshop.build",
 		"when": "!config.latex-workshop.bind.altKeymap.enabled && !virtualWorkspace && editorLangId =~ /^build$|^latex$|^latex-class$|^latex-package$|^context$|^latex-expl3$|^doctex$|^rsweave$|^jlweave$|^pweave$/"
+	},
+	{
+		"key": "ctrl+q",
+		"command": "-workbench.action.quickOpenNavigateNextInViewPicker",
+		"when": "inQuickOpen && inViewsPicker"
+	},
+	{
+		"key": "ctrl+q",
+		"command": "-vscode-neovim.send",
+		"when": "editorTextFocus && neovim.ctrlKeysInsert.q && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'"
+	},
+	{
+		"key": "ctrl+q",
+		"command": "-workbench.action.quickOpenView"
+	},
+	{
+		"key": "ctrl+q",
+		"command": "-vscode-neovim.send",
+		"when": "editorTextFocus && neovim.ctrlKeysNormal.q && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'"
+	},
+	{
+		"key": "ctrl+q",
+		"command": "workbench.action.quit"
+	},
+	{
+		"key": "ctrl+alt+a",
+		"command": "workbench.action.focusActiveEditorGroup"
+	},
+	{
+		"key": "ctrl+escape",
+		"command": "-workbench.action.focusActiveEditorGroup",
+		"when": "terminalFocus"
+	},
+	{
+		"key": "ctrl+alt+r",
+		"command": "workbench.action.remote.showMenu"
+	},
+	{
+		"key": "ctrl+alt+o",
+		"command": "-workbench.action.remote.showMenu"
+	},
+	{
+		"key": "ctrl+alt+o",
+		"command": "outline.focus"
+	},
+	{
+		"key": "alt+z",
+		"command": "-editor.action.toggleWordWrap"
+	},
+	{
+		"key": "alt+z",
+		"command": "workbench.action.toggleZenMode"
+	},
+	{
+		"key": "enter",
+		"command": "repl.action.acceptInput",
+		"when": "inDebugRepl && textInputFocus && !suggestWidgetVisible"
+	},
+	{
+		"key": "enter",
+		"command": "-repl.action.acceptInput",
+		"when": "inDebugRepl && textInputFocus"
+	},
+	{
+		"key": "ctrl+shift+a",
+		"command": "-workbench.action.openAgentsWindow",
+		"when": "config.chat.agent.enabled && !accessibilityModeEnabled && !chatSetupDisabledInWorkspace && !chatSetupHidden && !isAuxiliaryWindow && !isSessionsWindow"
+	},
+	{
+		"key": "ctrl+shift+a",
+		"command": "-markdown.editor.cursorLogicalLineStartSelect",
+		"when": "false"
+	},
+	{
+		"key": "ctrl+shift+a",
+		"command": "settings.cycle.explorer.excludeGitIgnore"
+	},
+	{
+		"key": "ctrl+alt+g",
+		"command": "git.openChange"
+	},
+	{
+		"key": "ctrl+shift+g g",
+		"command": "-workbench.view.scm",
+		"when": "workbench.scm.active && !gitlens:disabled && config.gitlens.keymap == 'chorded'"
 	}
 ]

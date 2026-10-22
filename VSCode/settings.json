@@ -51,7 +51,7 @@
         "plaintext": false,
         "markdown": false,
         "scminput": false,
-        "latex": false,
+        "latex": false
     },
     // Cspell
     "cSpell.userWords": [
@@ -71,7 +71,7 @@
         "editor.formatOnSave": false,
         "editor.wordBasedSuggestions": "off",
         "editor.occurrencesHighlight": "off",
-        "editor.snippetSuggestions": "none",
+        "editor.snippetSuggestions": "none"
     },
     "latex-workshop.formatting.latex": "latexindent",
     "latex-utilities.message.error.show": false,
@@ -124,5 +124,5 @@
     "workbench.navigationControl.enabled": false,
     "workbench.startupEditor": "none",
     "security.workspace.trust.untrustedFiles": "open",
-    "files.autoSave": "afterDelay",
+    "files.autoSave": "afterDelay"
 }
