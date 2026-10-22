@@ -56,7 +56,17 @@
     // Cspell
     "cSpell.userWords": [
         "allistic",
-        "microcontrollers"
+        "Aotearoa",
+        "cadr",
+        "disaggregating",
+        "hotswap",
+        "keypresses",
+        "microcontrollers",
+        "polymetallic",
+        "pushback",
+        "Rebecca",
+        "unergonomic",
+        "usecase"
     ],
     "cSpell.language": "en,en-AU",
     // --- Languages ---
@@ -65,29 +75,21 @@
     },
     "rust-analyzer.lens.enable": false,
     "rust-analyzer.initializeStopped": true,
-    "[latex]": {
-        "editor.formatOnPaste": false,
+    "[asciidoc]": {
         "editor.wordWrap": "on",
-        "editor.formatOnSave": false,
-        "editor.wordBasedSuggestions": "off",
-        "editor.occurrencesHighlight": "off",
-        "editor.snippetSuggestions": "none"
-    },
-    "latex-workshop.formatting.latex": "latexindent",
-    "latex-utilities.message.error.show": false,
-    "latex-workshop.message.error.show": false,
-    "latex-utilities.message.update.show": false,
-    "files.exclude": {
-        "**/.vscode": true
+        "editor.quickSuggestions": {
+            "comments": "off",
+            "strings": "off",
+            "other": "off"
+        },
+        "editor.occurrencesHighlight": "off"
     },
     "python.terminal.activateEnvironment": false,
     "html.autoClosingTags": false,
-    // --- General ---
-    // Explorer
-    "explorer.excludeGitIgnore": true,
     "explorer.confirmPasteNative": false,
     "explorer.confirmDelete": false,
     "explorer.confirmDragAndDrop": false,
+    "explorer.excludeGitIgnore": true,
     // Editor
     "editor.acceptSuggestionOnCommitCharacter": false,
     "editor.minimap.enabled": false,
@@ -123,6 +125,15 @@
     "workbench.editor.empty.hint": "hidden",
     "workbench.navigationControl.enabled": false,
     "workbench.startupEditor": "none",
+    "workbench.activityBar.autoHide": true,
+    "workbench.activityBar.location": "top",
+    "workbench.view.showQuietly": {
+        "workbench.panel.output": true
+    },
     "security.workspace.trust.untrustedFiles": "open",
-    "files.autoSave": "afterDelay"
+    "files.autoSave": "afterDelay",
+    "files.exclude": {
+        "**/.vscode": true
+    },
+    "diffEditor.ignoreTrimWhitespace": false
 }

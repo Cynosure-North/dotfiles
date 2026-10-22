@@ -9,16 +9,39 @@
 
 @media screen and (max-width:849px) {
 
+	#urlbar-container {
+		height: var(--tabstrip-min-height) !important;
+		margin-left: 2px !important;
+	}
+
 	/* Two row layout */
-	/* No clue what the 2px is from, but it's needed for symmetry */
-	#urlbar[breakout-extend] {
-		width: calc(100vw - 2 * var(--urlbar-margin-inline) + 2 * var(--urlbar-container-padding)) !important;
+	#urlbar[popover-open] {
+		width: calc(100vw - 2 * var(--urlbar-margin-inline) - 8px) !important;
 	}
 }
 
 @media screen and (min-width:850px) {
 
 	/* One row layout */
+	#navigator-toolbox {
+		flex-direction: row-reverse !important;
+		justify-content: center;
+	}
+
+
+	#main-menubar > menu {
+		font-size: 1.5em;
+	}
+
+	#toolbar-menubar[inactive=true] {
+		width: 0;
+	}
+
+	#toolbar-menubar:not([inactive])~#nav-bar,
+	#toolbar-menubar:not([inactive])~#TabsToolbar {
+		display: none !important;
+	}
+
 	#nav-bar {
 		margin-top: calc(0px - var(--tab-min-height) - var(--tab-block-margin)) !important;
 		height: calc(var(--tab-min-height) + var(--tab-block-margin) * 1px);
@@ -29,19 +52,24 @@
 		margin-inline: 0 !important;
 	}
 
+	#urlbar-container[popover-open] {
+		top: 5px !important;
+	}
+
+
 	@media screen and (min-width:850px) and (max-width:1324px) {
 
 		/* Both the tabs space and the navbar will grow */
 		#TabsToolbar {
-			margin-left: calc(var(--NavbarWidth) * 1vw) !important;
+			width: calc(100vw - var(--NavbarWidth) * 1vw) !important;
 		}
 
 		#nav-bar {
-			margin-right: calc(100vw - var(--NavbarWidth) * 1vw) !important;
+			width: calc(var(--NavbarWidth) * 1vw) !important;
 		}
 
-		#urlbar[breakout-extend] {
-			width: calc(var(--NavbarWidth) * 1vw - var(--urlbar-margin-inline)) !important;
+		#urlbar[popover-open] {
+			width: calc(var(--NavbarWidth) * 1vw - var(--urlbar-margin-inline) - 8px) !important;
 		}
 	}
 
@@ -49,21 +77,26 @@
 
 		/* Only the tabs space will grow from here */
 		#TabsToolbar {
-			margin-left: calc(1325px / 100 * var(--NavbarWidth)) !important;
+			width: calc(100vw - calc(1325px / 100 * var(--NavbarWidth))) !important;
 		}
 
 		#nav-bar {
-			margin-right: calc(100vw - calc(1325px / 100 * var(--NavbarWidth))) !important;
+			width: calc(1325px / 100 * var(--NavbarWidth)) !important;
 		}
 
-		#urlbar[breakout-extend] {
-			width: calc(1325px / 100 * var(--NavbarWidth) - var(--urlbar-margin-inline)) !important;
+		#urlbar[popover-open] {
+			width: calc(1325px / 100 * var(--NavbarWidth) - var(--urlbar-margin-inline) - 8px) !important;
 		}
 	}
 }
 
 #PanelUI-button {
 	order: 1;
+	margin-left: 2px;
+}
+
+#nav-bar {
+	padding: 0 4px !important;
 }
 
 #nav-bar-customization-target {
@@ -92,6 +125,10 @@
 
 .tabbrowser-tab {
 	counter-increment: tabCount;
+}
+
+#alltabs-button {
+	padding-right: 4px;
 }
 
 #alltabs-button>.toolbarbutton-badge-stack::before {
@@ -128,36 +165,42 @@
 	opacity: 0;
 	padding: 0 !important;
 }
-#identity-permission-box { padding-inline: 0 !important; }
+
+#identity-permission-box {
+	padding-inline: 0 !important;
+}
 
 #urlbar-container {
-	padding-left: 6px;
+	padding-left: 2px;
+	z-index: 1;
 }
 
 
 html:hover:has(#browser:not(:hover)) {
 
 	& :is(#PanelUI-button,
-		#nav-bar-customization-target :is(
-			#forward-button,
+		#nav-bar-customization-target :is(#forward-button,
 			#back-button,
 			#reload-button)) {
 		visibility: visible;
 	}
 
-	#stop-reload-button { padding-left: 0; }
-	#back-button { margin-left: 4px; }
+	#stop-reload-button {
+		padding-left: 0;
+	}
+
+	#back-button {
+		margin-left: 4px;
+	}
 
 	#unified-extensions-button,
 	#identity-permission-box[hasPermissions] {
 		width: initial;
 		opacity: 1;
 	}
-	#identity-permission-box[hasPermissions] { padding-inline: var(--urlbar-icon-padding) !important; }
 
-	#urlbar-container {
-		padding-left: 0 !important;
-		margin-right: 0 !important;
+	#identity-permission-box[hasPermissions] {
+		padding-inline: var(--urlbar-icon-padding) !important;
 	}
 }
 
@@ -209,6 +252,16 @@ html:hover:has(#browser:not(:hover)) {
 	padding: 4px !important;
 }
 
+/* Pure jank, but it seems the position of the popup is linked to the position 
+ * of the button, and I can't figure out how to change the relative position */
+#unified-extensions-button[open] {
+	position: fixed;
+	top: -20px;
+	left: 150px;
+	width: 0 !important;	/* Stops it moving when the urlbar buttons expand/contract */
+	opacity: 0 !important;
+}
+
 
 /* * * *
  * Make tab close buttons appear on hover, replacing the tab icon
@@ -258,18 +311,23 @@ html:hover:has(#browser:not(:hover)) {
 	box-shadow: none !important;
 }
 
-#urlbar[breakout-extend] {
-	position: fixed !important;
-	left: 8px !important;
-	top: 5px !important;
+/* TODO: It seems like popover-open is always true, and yet it's an important
+ * selector, why? Is it just for specificity? */
+#urlbar:not(open) {
+	width: calc(var(--urlbar-width) - 12px) !important;
 }
 
-#urlbar[breakout-extend]>#urlbar-background {
+#urlbar[popover-open] {
+	position: fixed !important;
+	left: 8px !important;
+}
+
+#urlbar[popover-open]>#urlbar-background {
 	background-color: Field !important;
 }
 
-#urlbar[breakout-extend] #tracking-protection-icon-container,
-#urlbar[breakout-extend] #identity-box {
+#urlbar[popover-open] #tracking-protection-icon-container,
+#urlbar[popover-open] #identity-box {
 	display: none !important;
 }
 
@@ -347,8 +405,6 @@ toolbarbutton#scrollbutton-up,
 toolbarbutton#scrollbutton-down,
 #userContext-icons,
 /* Container tab */
-#pageAction-urlbar-jid1-xufzosoflzsoxg_jetpack,
-/* RES badge */
 .titlebar-buttonbox-container,
 /* Close, maximise, etc buttons */
 #tabs-newtab-button,
@@ -360,11 +416,9 @@ toolbarbutton#scrollbutton-down,
 .titlebar-spacer[type="pre-tabs"],
 /* Space on the left before tabs (only noticeable in 2 line mode) */
 #save-to-pocket-button,
-/* Pocket */
 toolbarspring,
 /* Toolbar spacers */
 #fullscreen-warning,
-/* Fullscreen warning */
 #star-button-box,
 /* Bookmark button */
 #pageAction-urlbar-_testpilot-containers,
@@ -384,6 +438,8 @@ toolbarspring,
 /* Add to container dropdown */
 .urlbarView-button-menu,
 /* 3 dots in search results */
+#urlbar-go-button,
+.private-browsing-indicator-with-label,
 
 
 /* * * *
@@ -474,6 +530,8 @@ toolbarspring,
 /* uBlock - block element */
 menu[label*="Zotero"],
 menuitem[label*="Zotero"],
+#pageAction-urlbar-jid1-xufzosoflzsoxg_jetpack,
+/* RES badge */
 
 
 #dummy {

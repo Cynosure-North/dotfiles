@@ -1,10 +1,10 @@
 -- TODO
--- Prose more
+-- Prose mode
 --	- Thesaurus
 --	- Dictionary Lookup
+--	- Hide line numbers
+--	- Soft wrap at 80 characters
 -- When moving from a split, to a side with 2 splits, go back to the most recently visited one
--- Incremental search colors - highlight cursor/current match
--- Don't spellcheck capitalised acronyms
 -- Replace Packer
 local opt = vim.opt
 local api = vim.api
@@ -39,7 +39,7 @@ opt.completeopt = "menuone,longest"		-- Insert mode completion
 -- Colors
 opt.termguicolors = true				-- Truecolor support
 -- cmd[[colorscheme selenized_bw]]			-- jan-warchol/selenized
---opt.background = "dark"					-- Color scheme
+-- opt.background = "dark"					-- Color scheme
 -- Mouse
 opt.mouse = "nv"						-- Mouse support
 opt.mousemodel = "popup_setpos"			-- TODO: customise popup menu
@@ -58,32 +58,26 @@ opt.display = { "lastline", "uhex" }	-- Truncate and show hex codes for unprinta
 opt.cpoptions:remove('_')				-- Fix cw inconsistency
 opt.cpoptions:append('M')				-- Ignore escaped brackets for matchpairs
 opt.splitright = true					-- New windows on the right
-opt.clipboard:append("unnamedplus")
-opt.formatoptions:append("ro")				-- Keep comments going
+opt.clipboard:append("unnamedplus")		-- Use system clipboard
+opt.formatoptions:append("ro")			-- Keep comments going
 
 -- Show indents
 opt.list = true
-opt.listchars = { tab = '│ ', lead = '·', trail = '៖', nbsp = '␣', precedes = '←', extends= '→' }		-- TODO: use conceal so it hides the ៖ with when typing, TODO: find a way to hide trailing whitespace before comments
+opt.listchars = { tab = '  ', leadtab = '│ ', lead = '·', trail = '៖', nbsp = '␣', precedes = '←', extends= '→' }		-- TODO: use conceal or autocmd so it hides the ៖ with when typing
 -- Syntax highlighting
-cmd([[syn match AcronymNoSpell "\<\(\u\|\d\)\{3,}s\?\>" contains=@NoSpell]])	-- Don't spellcheck acronyms, TODO: Doesn't work
-cmd([[syn match UrlNoSpell "\w\+:\/\/\S\+" contains=@NoSpell]])					-- Or URLs		TODO: Doesn't work in text files
+-- cmd([[syn match AcronymNoSpell "\<\(\u\|\d\)\{3,}s\?\>" contains=@NoSpell]])	-- Don't spellcheck acronyms, TODO: Doesn't work
+-- cmd([[syn match UrlNoSpell "\w\+:\/\/\S\+" contains=@NoSpell]])					-- Or URLs		TODO: Doesn't work in text files
 vim.api.nvim_set_hl(0, "SpellCap", {sp="Blue", undercurl=true})		-- TODO: Doesn't work
 
 -- Evilish mode
 opt.virtualedit = "block,onemore"
 opt.selection = "exclusive"
-opt.guicursor = "n-v-c-sm:ver20,i-ci:ver10-Cursor-blinkwait200-blinkon250-blinkoff200,r-cr-o:hor20"	-- TODO
-
+opt.guicursor = "n-v-c-sm:ver20,i-ci:ver10-Cursor-blinkwait200-blinkon250-blinkoff200,r-cr-o:hor20"	-- TODO: In gnome-terminal you can't set the width of the cursor
 opt.scrolloff = 5						-- Keep cursor 5 rows from the edges
 opt.sidescroll = 1						-- Scroll one column at a time
 opt.sidescrolloff = 5					-- Keep cursor 5 columns from the edges
 
 -- Netrw
--- g.netrw_keepdir = 1
--- g.netrw_banner = 0
--- g.netrw_liststyle = 3
-g.netrw_localcopydircmd = 'cp -r'
--- TODO: Delete
 g.netrw_list_hide = "\\(^\\|\\s\\s\\)\\zs\\.\\S\\+"		-- Hide dotfiles (gh to toggle)
 g.netrw_browsex_viewer	= "xdg-open"	-- TODO: If it fails it should show up in a hit enter window, not a buffer
 
@@ -91,15 +85,14 @@ g.netrw_browsex_viewer	= "xdg-open"	-- TODO: If it fails it should show up in a 
 ----
 --		Auto Commands
 ----
-
 api.nvim_create_autocmd( 'TextYankPost',		-- Highlight yanked text
 	{ callback = function() vim.highlight.on_yank({higroup="Visual"}) end })
 api.nvim_create_autocmd( 'CmdlineLeave', 			-- Clear command line automatically
 	{ callback = function()	-- NOTE: Unfortunately no way to clear error messages currenntly
 		local cmdline_char = fn.expand("<afile>")	-- Store it because it's empty when deferred
 		vim.defer_fn(function()	
-			if cmdline_char == ':' then 
-				print " " 
+			if cmdline_char == ':' then
+				print " "
 			end
 		end, 2000)
 	end })
@@ -130,21 +123,32 @@ api.nvim_create_autocmd( 'BufEnter',			-- Wrap in text files
 ----
 --		Mappings
 ----
-local function map(mode, lhs, rhs, opts)		-- convenience function
+
+-- convenience functions
+local function map(mode, lhs, rhs, opts)
 	local options = {remap = false}
 	if opts then options = vim.tbl_extend('force', options, opts) end
 	vim.keymap.set(mode, lhs, rhs, options)
 end
 
-local function feedkeys(key, mode)				-- convenience function
-	api.nvim_feedkeys(api.nvim_replace_termcodes(key, true, true, true), mode, true)
+local function feedkeys(keys, mode)
+	if not mode then mode = "n" end
+	api.nvim_feedkeys(api.nvim_replace_termcodes(keys, true, true, true), mode, false)
 end
 
+-- Misc
 map("n", "zO", "zCzO")
+map({"n", "v"}, "j", "gj", {remap = true})
+map({"n", "v"}, "k", "gk", {remap = true})
+map("n", "q:", "")	-- Disable command line window (:<C-f> still works)
+map("n", "q/", "")
+map("n", "q?", "")
+-- Actually delete
 map("", "x", "d")
 map("n", "xx", "dd")
 map("v", "X", "D")
 map("n", "s", "ch")
+-- Split manipulation
 map("n", "<C-w><C-h>", "<C-w>100h")		-- Hold ctrl to jump to the end
 map("n", "<C-w><C-j>", "<C-w>100j")
 map("n", "<C-w><C-k>", "<C-w>100k")
@@ -158,29 +162,60 @@ map("n", "<A-j>", "<Esc><C-w>j")
 map("n", "<A-k>", "<Esc><C-w>k")
 map("n", "<A-l>", "<Esc><C-w>l")
 map("n", "<C-w>n", ":vnew<Enter>")
-map("", "j", "gj", {remap = true})
-map("", "k", "gk", {remap = true})
-map("n", "q:", "")	-- Disable command line window (:<C-f> still works)
-map("n", "q/", "")
-map("n", "q?", "")
-
+-- Comments
+map("v", "<C-_>", "gc")	-- TODO: ctrl+/ doesn't work for terminal reasons, find a different mapping
+map("n", "<C-_>", "gcc")
 
 -- Evilish mode
+map("i", "<Esc>", function()
+	if vim.api.nvim_win_get_cursor(0)[2] == 0 then
+		feedkeys("<Esc>")
+	else
+		feedkeys("<Esc>l")
+	end
+
+end)
 map("n", "a", "")
 map("n", "A", "")
 map("n", "<C-i>", "A")
-map({"n", "v"}, "$", "$l", {remap = true})
+map("n", "<C-s-o>", "<C-i>")	-- TODO: This isn't working
+map({"n", "v"}, "$", "$l")
+map({"n", "v"}, "p", function()
+	if vim.fn.getregtype(vim.v.register):match("V") then
+		feedkeys("p")
+	else
+		feedkeys("P")
+	end
+end)
+map({"n", "v"}, "P", "gP")
+map("n", "t", "")
+map("n", "T", "")
+map("n", "e", function()
+	col = vim.api.nvim_win_get_cursor(0)[2]
+	line = vim.api.nvim_get_current_line()
+	if  line:sub(col+1,col+1):match("%S") and line:sub(col+2,col+2):match("%s") then
+		feedkeys("l")
+	else
+		feedkeys("el")
+	end
+end)
+map("n", "E", function()
+	col = vim.api.nvim_win_get_cursor(0)[2]
+	line = vim.api.nvim_get_current_line()
+	if  line:sub(col+1,col+1):match("%S") and line:sub(col+2,col+2):match("%s") then
+		feedkeys("l")
+	else
+		feedkeys("El")
+	end
+end)
 
 -- Unified Scrolling
 map("", "<C-k>", "10gk", {remap = true})
 map("", "<C-j>", "10gj", {remap = true})
 map("", "<C-u>", "")
-map("", "<C-u>", "")
-map("", "<C-f>", "")
 map("", "<C-f>", "")
 map("", "<C-e>", "")
 map("", "<C-y>", "")
-map("i", "<Esc>", "<Esc>l")
 
 -- VSCodium
 if vim.g.vscode then
@@ -195,6 +230,8 @@ if vim.g.vscode then
 	vim.keymap.set('n', 'za', function() vscode.call("editor.toggleFold") end, { noremap = true, silent = true })
 end
 
+-- Mouse
+-- map("n", "<LeftMouse>", "<LeftMouse>i", {remap=false})	-- TODO: Left click to insert there, currently prevents drag to select which is the problem
 
 
 -- simrat39/symbols-outline.nvim
@@ -263,6 +300,7 @@ return require("packer").startup(function(use)		-- Install packages
 	use "lukas-reineke/virt-column.nvim"				-- Show character in virtual column
 	use "tpope/vim-vinegar"								-- Netrw improvements
 	use "tpope/vim-characterize"						-- More info with ga
+	use "tpope/vim-commentary"							-- gcc to comment line
 	use "rmagatti/auto-session"							-- Automatic session management
 	use "svermeulen/vim-cutlass"						-- Make delete actually delete
 
