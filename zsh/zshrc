@@ -71,7 +71,6 @@ export LESSHISTFILE=/dev/null           # Stop less creating a history file
 
 
 export DATE=$(date +'%Y-%m-%d')
-export YESTERDATE=$(date --date=yesterday +'%Y-%m-%d')
 
 alias bc='bc -q'
 alias dl='trash'
@@ -87,12 +86,13 @@ alias ,tv="nvim $HOME/Documents/Notes/Tv.txt"
 alias ,films="nvim $HOME/Documents/Notes/Films.txt"
 alias ,comics="nvim $HOME/Documents/Notes/Comics.txt"
 alias ,dreams="nvim $HOME/Documents/Dreams/$DATE.txt"
-alias ,diary="nvim $HOME/Documents/Diary/$DATE.txt"
-alias ,diary-1="nvim $HOME/Documents/Diary/$YESTERDATE.txt"
 alias ,health="nvim $HOME/Documents/Health/$DATE.txt"
 alias ,health-1="nvim $HOME/Documents/Health/$YESTERDATE.txt"
-alias ,find="$HOME/Coding/Website/find_main"
-
+alias ,find="$HOME/Projects/Website/find"
+,diary() {
+	local days=${1:-0}
+	nvim "$HOME/Documents/Diary/$(date -d "$days days ago" +'%Y-%m-%d').txt"
+}
 
 alias -g cpy=wl-copy
 alias -g pst=wl-paste
@@ -106,10 +106,10 @@ export PATH=$HOME/.local/bin:$PATH	# Python
 export PATH=~/Android/Sdk/cmdline-tools/latest/bin:~/Android/Sdk/emulator:~/Android/Sdk/platform-tools:$PATH
 export ANDROID_HOME=~/Android/Sdk
 
-source "$HOME/Coding/dotfiles/zsh/completion.zsh"
-source "$HOME/Coding/dotfiles/zsh/keybindings.zsh"
-source "$HOME/Coding/dotfiles/zsh/tab-names.zsh"
-source "$HOME/Coding/dotfiles/zsh/theme.zsh"
+source "$HOME/Projects/dotfiles/zsh/completion.zsh"
+source "$HOME/Projects/dotfiles/zsh/keybindings.zsh"
+source "$HOME/Projects/dotfiles/zsh/tab-names.zsh"
+source "$HOME/Projects/dotfiles/zsh/theme.zsh"
 
 #TODO
 # Don't add home folder to dirstack

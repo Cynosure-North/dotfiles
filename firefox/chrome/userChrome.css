@@ -50,6 +50,7 @@
 	#urlbar-container {
 		flex-basis: 0 !important;
 		margin-inline: 0 !important;
+		width: 0 !important;	/* idek, it works though */
 	}
 
 	#urlbar-container[popover-open] {

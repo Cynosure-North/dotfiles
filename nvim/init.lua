@@ -146,8 +146,7 @@ map("n", "q?", "")
 -- Actually delete
 map("", "x", "d")
 map("n", "xx", "dd")
-map("v", "X", "D")
-map("n", "s", "ch")
+map({"n", "v"}, "X", "D")
 -- Split manipulation
 map("n", "<C-w><C-h>", "<C-w>100h")		-- Hold ctrl to jump to the end
 map("n", "<C-w><C-j>", "<C-w>100j")
