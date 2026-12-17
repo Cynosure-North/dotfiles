@@ -13,14 +13,6 @@ local fn = vim.fn
 local g = vim.g
 
 
-function prequire(name)                -- Graceful fallback if packages aren't installed
-	local status, lib = pcall(require, name)
-	if(status) then return lib end
-	-- Return a do nothing object
-	print("Package " .. name .. " couldn't be loaded")
-	return setmetatable({}, {__index = function() return function() end end})
-end
-
 -- Searching
 opt.ignorecase = true					-- Case insensitive searching,
 opt.smartcase = true					--   Unless I use capitals
@@ -86,7 +78,7 @@ g.netrw_browsex_viewer	= "xdg-open"	-- TODO: If it fails it should show up in a 
 --		Auto Commands
 ----
 api.nvim_create_autocmd( 'TextYankPost',		-- Highlight yanked text
-	{ callback = function() vim.highlight.on_yank({higroup="Visual"}) end })
+	{ callback = function() vim.hl.on_yank({higroup="Visual"}) end })
 api.nvim_create_autocmd( 'CmdlineLeave', 			-- Clear command line automatically
 	{ callback = function()	-- NOTE: Unfortunately no way to clear error messages currenntly
 		local cmdline_char = fn.expand("<afile>")	-- Store it because it's empty when deferred
@@ -242,27 +234,39 @@ map("n", "<A-m>", "<Cmd>Beacon<Enter>")
 ----
 --		Scripts
 ----
--- prequire("timer")	-- Basic timer, call with :Timer [time in minutes]
+-- require("timer")	-- Basic timer, call with :Timer [time in minutes]
 -- require("debate")	-- Settings for adjing
 
 ----
 --		Plugin options
 ----
 
+vim.pack.add({
+	"https://github.com/romainl/vim-cool",
+	"https://github.com/windwp/nvim-autopairs",
+	"https://github.com/DanilaMihailov/beacon.nvim",
+	"https://github.com/lukas-reineke/virt-column.nvim",
+	"https://github.com/tpope/vim-vinegar",
+	"https://github.com/tpope/vim-characterize",
+	"https://github.com/tpope/vim-commentary",
+	"https://github.com/rmagatti/auto-session",
+	"https://github.com/svermeulen/vim-cutlass",
+})
+
 -- windwp/nvim-autopairs
-prequire("nvim-autopairs").setup({
+require("nvim-autopairs").setup({
 	fast_wrap = {},
 })
 
 
 -- lukas-reineke/virt-column.nvim
-prequire("virt-column").setup({
+require("virt-column").setup({
 	char = '│',
 	highlight = "Whitespace"
 })
 
 -- rmagatti/auto-session
-prequire("auto-session").setup {
+require("auto-session").setup {
 	log_level = "error",
 	auto_session_suppress_dirs = { "~/", "~/Projects", "~/Downloads", "/"},
 }
@@ -278,33 +282,3 @@ if g.vscode then
 	opt.spell = false
 end
 
-----
---		Plugins
-----
-local ensure_packer = function()		-- Bootstrap Packer
-	local install_path = fn.stdpath('data')..'/site/pack/packer/start/packer.nvim'
-	if fn.empty(fn.glob(install_path)) > 0 then
-		fn.system({'git', 'clone', '--depth', '1', 'https://github.com/wbthomason/packer.nvim', install_path})
-		vim.cmd [[packadd packer.nvim]] return true
-	end
-	return false
-end
-local packer_bootstrap = ensure_packer()
-
-return require("packer").startup(function(use)		-- Install packages
-	use "wbthomason/packer.nvim"						-- Let Packer manage itself
-	use "romainl/vim-cool"								-- Disable search highlighting automatically	NOTE: Check back, this may be native
-	use "windwp/nvim-autopairs"							-- Make inserting brackets nicer
-	use "DanilaMihailov/beacon.nvim"					-- Highlight cursor pos				-- TODO: sometimes doesn't auto highlight. TODO: Maybe just highlight line number on cursor line
-	use "lukas-reineke/virt-column.nvim"				-- Show character in virtual column
-	use "tpope/vim-vinegar"								-- Netrw improvements
-	use "tpope/vim-characterize"						-- More info with ga
-	use "tpope/vim-commentary"							-- gcc to comment line
-	use "rmagatti/auto-session"							-- Automatic session management
-	use "svermeulen/vim-cutlass"						-- Make delete actually delete
-
-	-- keep at the end
-	if packer_bootstrap then		-- If packer was just installed run sync so it installs all the other plugins
-		require("packer").sync()
-	end
-end)

@@ -27,6 +27,9 @@ kew
 	ln -s $HOME/Coding/dotfiles/kewrc $HOME/.config/kew/kewrc
 
 
+# gparted can be useful
+resdest
+open-quickshare
 Ripgrep
 fd-find
 krita
