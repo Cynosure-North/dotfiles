@@ -1,0 +1,11 @@
+# this means vscode hides it in the explorer	
+.git
+
+.vscode
+
+*.pyc
+__pycache__
+.cache
+_cache
+.ruff_cache
+

@@ -1,0 +1,8 @@
+[user]
+	email = cynosure.north@gmail.com
+	name = North
+[init]
+	defaultBranch = main
+[core]
+	autocrlf = input
+	excludesfile = ~/Projects/dotfiles/git/ignore
