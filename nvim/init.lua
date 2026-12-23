@@ -77,8 +77,8 @@ g.netrw_browsex_viewer	= "xdg-open"	-- TODO: If it fails it should show up in a 
 ----
 --		Auto Commands
 ----
-api.nvim_create_autocmd( 'TextYankPost',		-- Highlight yanked text
-	{ callback = function() vim.hl.on_yank({higroup="Visual"}) end })
+vim.api.nvim_create_autocmd("TextYankPost", {		-- Highlight yanked text
+	callback = function() vim.hl.hl_op({ higroup = "Visual", timeout = 200 }) end })
 api.nvim_create_autocmd( 'CmdlineLeave', 			-- Clear command line automatically
 	{ callback = function()	-- NOTE: Unfortunately no way to clear error messages currenntly
 		local cmdline_char = fn.expand("<afile>")	-- Store it because it's empty when deferred
