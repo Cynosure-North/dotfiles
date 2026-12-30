@@ -136,6 +136,10 @@ map("n", "q:", "")	-- Disable command line window (:<C-f> still works)
 map("n", "q/", "")
 map("n", "q?", "")
 map('i', '<C-r>', function()
+	if vim.g.vscode then
+		return '<C-r><C-p>'
+	end
+
 	local ok, char = pcall(vim.fn.getcharstr)
 	if not ok then
 		return '<C-r>'
