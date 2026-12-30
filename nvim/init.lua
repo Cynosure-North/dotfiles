@@ -135,6 +135,21 @@ map({"n", "v"}, "k", "gk", {remap = true})
 map("n", "q:", "")	-- Disable command line window (:<C-f> still works)
 map("n", "q/", "")
 map("n", "q?", "")
+map('i', '<C-r>', function()
+	local ok, char = pcall(vim.fn.getcharstr)
+	if not ok then
+		return '<C-r>'
+	end
+
+	-- Check if the next key is <C-o> (\15), <C-r> (\18), or <C-p> (\16)
+	if char == '\15' or char == '\18' or char == '\16' then
+		return '<C-r>' .. char
+	end
+
+	-- Otherwise, default to <C-r><C-p> followed by the typed register
+	return '<C-r><C-p>' .. char
+end, { expr = true, desc = 'Paste register literally with auto-indent' })
+
 -- Actually delete
 map("", "x", "d")
 map("n", "xx", "dd")
