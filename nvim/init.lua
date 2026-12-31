@@ -188,7 +188,7 @@ end)
 map("n", "a", "")
 map("n", "A", "")
 map("n", "<C-i>", "A")
-map("n", "<C-s-o>", "<C-i>")	-- TODO: This isn't working
+map("n", "<A-o>", "<C-i>")	-- TODO: This isn't working
 map({"n", "v"}, "$", "$l")
 map({"n", "v"}, "p", function()
 	if vim.fn.getregtype(vim.v.register):match("V") then
